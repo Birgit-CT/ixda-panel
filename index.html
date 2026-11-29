@@ -62,8 +62,33 @@ const CONFIG = {
     "2027 er et godt tidspunkt å utdanne seg til designer."
   ],
 
-  // Lenke til oppsummeringen/presentasjonen etter arrangementet. Tom = knappen skjules.
-  summaryUrl: "https://claude.ai/artifact/7ko6JoEHpftvTuW42t1vgv",
+  // Oppsummering etter arrangementet: bilder i mappen «oppsummering» som vises i et stort vindu
+  // på siden. Tom liste = knappen skjules.
+  summary: {
+    title: "Oppsummering",
+    footer: "Studentene spør – bransjen svarer 2026 · IxDA Bergen",
+    slides: [
+      {"src": "oppsummering/01-cover.jpg", "title": "Studentene spør – bransjen svarer 2026", "notes": "Oppsummering fra paneldebatten «Studentene spør – bransjen svarer» på Kvarteret 26. november 2026, med resultatene fra den digitale undersøkelsen i salen."},
+      {"src": "oppsummering/02-kvelden.jpg", "title": "Over 70 i salen og 13 i panelet", "notes": "Konsulenthusene stilte med 8 representanter fra 7 selskaper, og virksomhetene med egne designmiljø med 5."},
+      {"src": "oppsummering/03-hvem.jpg", "title": "54 svar – over halvparten fra studenter og jobbsøkere", "notes": "Student/jobbsøker 29 (54 %), konsulenthus 10, inhouse 12, andre 3. Gruppen Andre er så liten at den vises, men ikke brukes i sammenligningene."},
+      {"src": "oppsummering/04-oversikt.jpg", "title": "Gruppenes snitt på de seks påstandene", "notes": "Skjermbilde fra resultatsiden. Hver figur er en gruppes snitt på skalaen fra helt uenig (1) til helt enig (5). Merk: avstanden på nettsiden tar med gruppen Andre (3 svar). Derfor står praksisplass med avstand 1,0. Mellom de tre store gruppene er avstanden 0,7."},
+      {"src": "oppsummering/05-skjermen.jpg", "title": "Panelet så svarene samtidig med salen", "notes": "Resultatene ble vist live mens folk svarte, og ordstyreren brukte dem til å styre debatten mot der gruppene var mest uenige."},
+      {"src": "oppsummering/06-helhet.jpg", "title": "Porteføljen samler salen – AI deler den", "notes": "Alle 54 svar per påstand, sortert etter andel enige. Prosentene er andel av alle som svarte. Grått er nøytral og er delt rundt midten. Tallet til høyre er snittet på skalaen 1–5."},
+      {"src": "oppsummering/07-portefolje.jpg", "title": "Portefølje slår karakterer – nesten alle er enige", "notes": "Ingen studenter og ingen fra inhouse var uenige. Inhouse var mest samstemt (standardavvik 0,5). Konsulenthusene var mest delt: 6 av 10 enige, 2 uenige. Ingen forskjell mellom gruppene som er statistisk sikker (p = 0,72). Panelet: vis prosessen og beslutningsgrunnlaget, bruk ekte caser og fortell din egen historie."},
+      {"src": "oppsummering/08-spesialisering.jpg", "title": "Spesialist eller generalist? Her er vi mest uenige", "notes": "Tydeligste forskjell i hele undersøkelsen, og den eneste som er klart statistisk sikker (Kruskal–Wallis p = 0,01; studenter mot bransje samlet p = 0,003). 6 av 10 fra konsulenthus og 5 av 12 fra inhouse var uenige. Få i bransjen valgte enig, ingen helt enig."},
+      {"src": "oppsummering/09-ar2027.jpg", "title": "Bransjen har mer tro på 2027 enn studentene", "notes": "Snitt: konsulenthus 3,9, inhouse 3,3, studenter 2,9. Forskjellen er statistisk sikker (p = 0,04). Studentene er ikke negative: de fleste er usikre (15 av 29 nøytrale). Konsulenthusene er mest optimistiske, men også mest spredt. Panelet: ja, mange virksomheter er i omstilling og trenger problemløsere, men rollen endrer seg mot mer systemisk tenkning."},
+      {"src": "oppsummering/10-ai.jpg", "title": "AI deler konsulenthusene – studentene er usikre", "notes": "Høyest spredning av alle påstandene (standardavvik 1,1). Studentene er mest usikre: snitt 3,0, og 12 av 29 nøytrale. Bransjen samlet er mindre bekymret enn studentene (p = 0,046, akkurat under grensen). Konsulenthusene har ingen nøytrale: 7 uenige og 3 enige. Panelet: KI endrer verktøyene og metodene, ikke behovet for designere. Rollen flytter seg fra å produsere til å løse problemer, og KI er beslutningsstøtte."},
+      {"src": "oppsummering/11-praksis.jpg", "title": "Praksis veier tungt – mest for konsulenthusene", "notes": "Flertall for i alle gruppene. Konsulenthusene er mest enige (7 av 10). Inhouse er mer delt: 7 enige og 3 uenige av 12. Forskjellene er ikke statistisk sikre (p = 0,35). Avstanden 1,0 på nettsiden skyldes gruppen Andre (3 svar)."},
+      {"src": "oppsummering/12-utdanning.jpg", "title": "Alle gir utdanningen en lunken 3,2", "notes": "Mest samstemt mellom gruppene: snitt 3,2 for studenter, 3,3 for konsulenthus og 3,1 for inhouse (p = 0,91). Ingen gruppe er tydelig fornøyd eller misfornøyd. Et av spørsmålene fra salen handlet om det samme: hva utdanningene bør gjøre for å forberede studentene bedre."},
+      {"src": "oppsummering/13-spredning.jpg", "title": "Snittet skjuler hvor delt salen var", "notes": "Enig = svar 4 og 5, uenig = svar 1 og 2. Spredning er standardavvik: rundt 0,8 betyr at de fleste svarte likt, over 1 betyr at svarene var spredt over hele skalaen. Alle 54 svar."},
+      {"src": "oppsummering/14-sporsmal.jpg", "title": "12 innsendte – de fleste handlet om å få jobb", "notes": "Alle spørsmålene: lønn; er det lett å få jobb som nyutdannet; skille god design fra generisk med AI; hva utdanningene bør gjøre bedre (fra Andre); portefølje med eller uten AI; det viktigste for å komme inn i bransjen; mest verdifull spisskompetanse; har arbeidsmarkedet endret seg med KI; hva dere ser etter i nye jobbsøkere; panelets bakgrunn og når de begynte med portefølje. Pluss to humoristiske innspill."},
+      {"src": "oppsummering/15-oppsummering.jpg", "title": "Fire ting salen fortalte oss", "notes": "Hovedfunnene. Funn 2 og 3 er de eneste forskjellene mellom gruppene som er statistisk sikre."},
+      {"src": "oppsummering/16-panel.jpg", "title": "Hva sa panelet?", "notes": "Hovedpoengene fra panelet, med det salen svarte der det passer. Konsulenthus og inhouse var stort sett enige om KI: det endrer måten vi jobber på, men menneskelig innsikt, empati og evnen til å forstå problemet blir viktigere."},
+      {"src": "oppsummering/17-rad.jpg", "title": "Panelets beste råd", "notes": "Hver paneldeltaker ga ett råd til slutt. Rådet om å vise lidenskap kom fra flere og står bare én gang."},
+      {"src": "oppsummering/18-mingling.jpg", "title": "Samtalene fortsatte på standene", "notes": "Etter debatten fant paneldeltakerne hver sin stand, og studentene kunne følge opp samtalene. Kvelden gikk litt over tiden fordi engasjementet var så stort."},
+      {"src": "oppsummering/19-metode.jpg", "title": "Slik skal tallene leses", "notes": "p-verdi under 0,05 betyr at forskjellen neppe skyldes tilfeldigheter. Med så små grupper er det likevel lurt å lese tallene som tendenser, ikke fasit."}
+    ]
+  },
 
   // Fritekstspørsmålet for spørsmål fra salen. Skjermen finner kolonnen som inneholder dette ordet.
   questionColumn: "spørsmål",
@@ -225,8 +250,7 @@ const CONFIG = {
     background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px;
     padding: .45em .9em; cursor: pointer;
   }
-  footer button:hover, footer .fbtn:hover { border-color: var(--text-muted); }
-  footer .fbtn { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: .45em .75em; color: inherit; text-decoration: none; white-space: nowrap; }
+  footer button:hover { border-color: var(--text-muted); }
   footer button.on { background: var(--text-primary); color: var(--surface-0); }
   footer .sep { width: 1px; height: 1.6em; background: var(--border); margin: 0 .4em; }
   footer .status { margin-left: auto; color: var(--text-muted); display: flex; align-items: center; gap: .6em; }
@@ -288,6 +312,33 @@ const CONFIG = {
     footer { position: sticky; bottom: 0; flex-wrap: nowrap; overflow-x: auto; margin-top: .6em; padding: .5em .6em; }
     footer .sep { display: none; }
     footer .status { display: none; }
+  }
+
+  /* ---------- summary modal ---------- */
+  .sm-overlay { position: fixed; inset: 0; z-index: 50; background: rgba(4, 10, 18, .72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 2vh 2vw; }
+  .sm-overlay[hidden] { display: none !important; }
+  .sm-dialog { background: var(--surface-1); border: 1px solid var(--border); border-radius: 20px; padding: 18px 22px 18px; width: min(96vw, calc((92vh - 150px) * 16 / 9 + 44px)); max-height: 96vh; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 30px 80px rgba(0, 0, 0, .55); }
+  .sm-head { display: flex; align-items: center; justify-content: space-between; gap: 1em; }
+  .sm-head h2 { font-family: var(--font-display); font-size: 1.4em; margin: 0; }
+  .sm-close { width: 2.2em; height: 2.2em; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--border); cursor: pointer; font-size: 1.1em; line-height: 1; }
+  .sm-close:hover { border-color: var(--text-muted); }
+  .sm-stage { aspect-ratio: 16 / 9; width: 100%; background: #08141e; border-radius: 10px; overflow: hidden; touch-action: pan-y; }
+  .sm-stage img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .sm-notes { max-height: 20vh; overflow: auto; color: var(--text-secondary); line-height: 1.5; padding: .8em 1em; background: var(--surface-0); border-radius: 10px; }
+  .sm-ctrl { display: flex; align-items: center; gap: .6em; flex-wrap: wrap; }
+  .sm-ctrl button { background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: .5em 1.1em; cursor: pointer; font-weight: 600; white-space: nowrap; }
+  .sm-ctrl button:hover:not(:disabled) { border-color: var(--text-muted); }
+  .sm-ctrl button:disabled { opacity: .4; cursor: default; }
+  .sm-ctrl button[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-0); }
+  .sm-count { min-width: 4.5em; text-align: center; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+  .sm-foot { margin-left: auto; color: var(--text-muted); font-size: .85em; }
+  .sm-dialog:fullscreen { width: 100vw; height: 100vh; max-height: none; border-radius: 0; border: 0; }
+  .sm-dialog:fullscreen .sm-stage { flex: 1; aspect-ratio: auto; min-height: 0; }
+  .sm-dialog:-webkit-full-screen { width: 100vw; height: 100vh; max-height: none; border-radius: 0; }
+  @media (max-width: 900px) {
+    .sm-overlay { padding: 0; }
+    .sm-dialog { width: 100vw; border-radius: 0; padding: 12px; max-height: 100vh; }
+    .sm-foot { display: none; }
   }
 
   /* ---------- tooltip ---------- */
@@ -361,7 +412,7 @@ const CONFIG = {
   <button data-go="qr">QR<kbd>Q</kbd></button>
   <button data-go="overview">Oversikt<kbd>O</kbd></button>
   <button data-go="questions">Spørsmål <span id="qCount"></span><kbd>?</kbd></button>
-  <a id="summaryBtn" class="fbtn" target="_blank" rel="noopener" hidden>Oppsummering ↗</a>
+  <button id="summaryBtn" hidden>Oppsummering</button>
   <span class="sep"></span>
   <button id="prev">← Forrige</button>
   <button id="next">Neste →</button>
@@ -380,6 +431,25 @@ const CONFIG = {
   </div>
 </footer>
 <div id="tip"></div>
+
+<div class="sm-overlay" id="sm" hidden>
+  <div class="sm-dialog" id="smDialog" role="dialog" aria-modal="true" aria-labelledby="smTitle">
+    <div class="sm-head">
+      <h2 id="smTitle"></h2>
+      <button class="sm-close" id="smClose" aria-label="Lukk oppsummeringen">×</button>
+    </div>
+    <div class="sm-stage" id="smStage"><img id="smImg" alt=""></div>
+    <div class="sm-notes" id="smNotes" hidden></div>
+    <div class="sm-ctrl">
+      <button id="smPrev">‹ Forrige</button>
+      <span class="sm-count" id="smCount" aria-live="polite"></span>
+      <button id="smNext">Neste ›</button>
+      <button id="smNotesBtn" aria-pressed="false">Notater</button>
+      <button id="smFs">Fullskjerm</button>
+      <span class="sm-foot" id="smFoot"></span>
+    </div>
+  </div>
+</div>
 
 <script>
 (() => {
@@ -453,7 +523,6 @@ const CONFIG = {
   const shownUrl = C.shortUrl || C.formUrl.replace(/^https?:\/\//, "");
   $("#qrUrl").textContent = shownUrl || "";
   if (C.formUrl) { $("#qrUrl").href = C.formUrl; $("#qrBig").href = C.formUrl; }
-  if (C.summaryUrl) { $("#summaryBtn").href = C.summaryUrl; $("#summaryBtn").hidden = false; }
 
   function renderQR() {
     // Prefer the short link: a shorter address gives a simpler QR code that scans more easily from far away.
@@ -941,6 +1010,74 @@ const CONFIG = {
     else if (k === "f") toggleFullscreen();
   });
   window.addEventListener("hashchange", fromHash);
+
+  /* ---------- summary modal (static slide images) ---------- */
+  const SUM = C.summary && C.summary.slides && C.summary.slides.length ? C.summary : null;
+  if (SUM) {
+    const sm = $("#sm"), dlg = $("#smDialog"), img = $("#smImg"), notes = $("#smNotes");
+    let si = 0, open = false, lastFocus = null, notesOn = false;
+    $("#smTitle").textContent = SUM.title || "Oppsummering";
+    $("#smFoot").textContent = SUM.footer || "";
+    $("#summaryBtn").hidden = false;
+    const n = SUM.slides.length;
+    function show(i) {
+      si = Math.max(0, Math.min(n - 1, i));
+      const s = SUM.slides[si];
+      img.src = s.src; img.alt = s.title || "";
+      $("#smCount").textContent = `${si + 1} / ${n}`;
+      $("#smPrev").disabled = si === 0;
+      $("#smNext").disabled = si === n - 1;
+      notes.textContent = s.notes || "Ingen notater til dette lysbildet.";
+      [si - 1, si + 1].forEach(k => { if (k >= 0 && k < n) { const pre = new Image(); pre.src = SUM.slides[k].src; } });
+    }
+    const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+    function toggleFs() {
+      try {
+        if (fsEl()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+        else { const r = (dlg.requestFullscreen || dlg.webkitRequestFullscreen).call(dlg); if (r && r.catch) r.catch(() => {}); }
+      } catch (_) {}
+    }
+    function openSm() { lastFocus = document.activeElement; sm.hidden = false; open = true; show(si); $("#smClose").focus(); }
+    function closeSm() { if (fsEl() === dlg) toggleFs(); sm.hidden = true; open = false; if (lastFocus) lastFocus.focus(); }
+    $("#summaryBtn").onclick = openSm;
+    $("#smClose").onclick = closeSm;
+    $("#smPrev").onclick = () => show(si - 1);
+    $("#smNext").onclick = () => show(si + 1);
+    $("#smFs").onclick = toggleFs;
+    $("#smNotesBtn").onclick = () => { notesOn = !notesOn; notes.hidden = !notesOn; $("#smNotesBtn").setAttribute("aria-pressed", String(notesOn)); };
+    sm.addEventListener("click", (e) => { if (e.target === sm) closeSm(); });
+    const syncFs = () => { $("#smFs").textContent = fsEl() === dlg ? "Avslutt fullskjerm" : "Fullskjerm"; };
+    document.addEventListener("fullscreenchange", syncFs);
+    document.addEventListener("webkitfullscreenchange", syncFs);
+    // Swipe on touch screens
+    let tx = null;
+    $("#smStage").addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; }, { passive: true });
+    $("#smStage").addEventListener("touchend", (e) => {
+      if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; tx = null;
+      if (Math.abs(dx) > 40) show(si + (dx < 0 ? 1 : -1));
+    });
+    // While open, the modal owns the keyboard (the page shortcuts are paused)
+    document.addEventListener("keydown", (e) => {
+      if (!open) return;
+      const k = e.key;
+      if (k === "Tab") {
+        const f = [...dlg.querySelectorAll("button:not(:disabled)")];
+        const i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+        e.stopImmediatePropagation(); return;
+      }
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (k === "ArrowRight" || k === "PageDown" || (k === " " && document.activeElement.tagName !== "BUTTON")) { e.preventDefault(); show(si + 1); }
+      else if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); show(si - 1); }
+      else if (k === "Home") { e.preventDefault(); show(0); }
+      else if (k === "End") { e.preventDefault(); show(n - 1); }
+      else if (k === "Escape") { e.preventDefault(); closeSm(); }
+      else if (k.toLowerCase() === "f") { e.preventDefault(); toggleFs(); }
+      else if (k.toLowerCase() === "n") { e.preventDefault(); $("#smNotesBtn").click(); }
+      e.stopImmediatePropagation();
+    }, true);
+  }
 
   /* fullscreen (with Safari prefix) */
   const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
